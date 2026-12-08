@@ -90,18 +90,12 @@ CAMERA_FOURCC = "MJPG"
 ROI_REFERENCE_WIDTH = 640
 ROI_REFERENCE_HEIGHT = 480
 
-# ROI cong VAO duoc can chinh theo anh thu nghiem hai dong.
-# ROI cong RA tam giu gia tri da cau hinh; can kiem tra rieng bang test_two_line_alpr.py.
 # Mo rong va dich ROI cong vao sang trai/len tren de bao tron ca hai dong bien so.
 # ROI nay duoc tinh theo kich thuoc tham chieu 640x480.
 ENTRY_PLATE_ROI = (180, 235, 440, 425)
 # ROI cong ra giu nguyen vi tri da cau hinh.
 EXIT_PLATE_ROI = (200, 250, 420, 410)
-PLATE_ROW_SPLIT = 0.48
-PLATE_COMPONENT_SCALE = 2
-PLATE_ROW_OCR_SCALE = 3
 
-# ============================================================
 # ============================================================
 # CAMERA PREVIEW
 # ============================================================
@@ -114,13 +108,11 @@ EXIT_WINDOW_X = 660
 EXIT_WINDOW_Y = 40
 
 # ============================================================
-# OCR - TESSERACT DOC RIENG 2 DONG
+# TEMPLATE MATCHING - UKNUMBERPLATE.TTF
 # ============================================================
-OCR_LANGUAGE = "eng"
-OCR_PSM = 7
-OCR_SCALE = 3
-OCR_WHITELIST = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-OCR_TIMEOUT = 1.8
+UKNUMBER_FONT_PATH = ""
+TEMPLATE_MIN_CONFIDENCE = 0.48
+TEMPLATE_MIN_CHAR_CONFIDENCE = 0.30
 
 # ============================================================
 # TOI UU THOI GIAN NHAN DIEN & GIU PHIEN IR

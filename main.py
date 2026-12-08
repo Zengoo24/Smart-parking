@@ -3,6 +3,35 @@
 # -*- coding: utf-8 -*-
 
 
+
+"""
+
+BAI DO XE THONG MINH - RASPBERRY PI 4B
+
+
+
+4 o do | 2 cong VAO / RA | 2 RC522 | 1 LCD1602 | 2 camera OV9726
+
+ANPR: Contour + Perspective Warp + Connected Components + UKNUMBER Template Matching
+
+Quy trinh: IR -> ANPR -> RFID -> DOI CHIEU -> MO BARIE (state machine)
+
+
+
+LCD1602 duy nhat (TCA9548A CH0):
+
+- Chi hien thi tinh trang bai do: so o trong va ma cac o trong.
+
+- Khong su dung man hinh LCD thu hai.
+
+- Bien so, UID, thoi gian gui va phi duoc xu ly/luu ngam cho website.
+
+- Giu nguyen GPIO, mapping IC, RFID, ANPR va thong so servo trong config.py.
+
+"""
+
+
+
 import json
 import os
 import signal
@@ -587,6 +616,7 @@ def run_controller(stop_event):
         update_web_state(
             occupied_count=0,
             total_slots=len(SLOT_NAMES),
+            slots=[False] * len(SLOT_NAMES),
             active_vehicles=build_active_vehicle_payload(active),
             system_status="San sang - Cho xe",
         )
@@ -782,9 +812,8 @@ def run_controller(stop_event):
             now = time.monotonic()
 
             if fee_reset_deadline is not None and now >= fee_reset_deadline:
-                update_web_state(last_fee="0 VND", is_exiting=False)
+                update_web_state(is_exiting=False)
                 fee_reset_deadline = None
-                print("[WEB] Da reset phi giao dich ve 0 VND", flush=True)
 
 
 
@@ -814,6 +843,8 @@ def run_controller(stop_event):
                 occupied_count=sum(1 for value in occupied if value),
 
                 total_slots=len(SLOT_NAMES),
+
+                slots=[bool(value) for value in occupied],
 
             )
 

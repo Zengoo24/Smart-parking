@@ -3,35 +3,6 @@
 # -*- coding: utf-8 -*-
 
 
-
-"""
-
-BAI DO XE THONG MINH - RASPBERRY PI 4B
-
-
-
-4 o do | 2 cong VAO / RA | 2 RC522 | 1 LCD1602 | 2 camera OV9726
-
-ANPR: Contour + Perspective Warp + Connected Components + UKNUMBER Template Matching
-
-Quy trinh: IR -> ANPR -> RFID -> DOI CHIEU -> MO BARIE (state machine)
-
-
-
-LCD1602 duy nhat (TCA9548A CH0):
-
-- Chi hien thi tinh trang bai do: so o trong va ma cac o trong.
-
-- Khong su dung man hinh LCD thu hai.
-
-- Bien so, UID, thoi gian gui va phi duoc xu ly/luu ngam cho website.
-
-- Giu nguyen GPIO, mapping IC, RFID, ANPR va thong so servo trong config.py.
-
-"""
-
-
-
 import json
 import os
 import signal

@@ -13,9 +13,9 @@
     .panel,.clock-box,.info-panel,.auto-panel { background: #fff; border: 1px solid #8c96a0; border-radius: 4px; }
     .panel { padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .panel-title { text-align: center; font-size: 16px; font-weight: 800; color: #1e272e; padding: 2px 0; }
-    .cam-box { width: 100%; height: clamp(200px,22vw,300px); background: #111; border: 1px solid #7f8fa6; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .cam-box img { width: 100%; height: 100%; object-fit: contain; }
-    .crop-box { width: 92%; height: clamp(110px,16vh,150px); margin: 0 auto; background: #fff; border: 1px solid #7f8fa6; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .cam-box { width: 100%; height: clamp(180px,30vh,320px); background: #1e272e; border: 1px solid #7f8fa6; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cam-box img { width: 100%; height: 100%; object-fit: cover; }
+    .crop-box { width: 78%; height: clamp(90px,16vh,150px); margin: 0 auto; background: #fff; border: 1px solid #7f8fa6; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .crop-box img { width: 100%; height: 100%; object-fit: contain; }
     .data-row { display: grid; grid-template-columns: 95px minmax(0,1fr); align-items: center; gap: 8px; }
     .data-label { font-size: 14px; font-weight: 800; color: #1e272e; text-align: right; }
@@ -35,21 +35,19 @@
     .fee-card { border: 2px solid #c23616; border-radius: 6px; background: #fff5f5; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .fee-title { font-size: 12px; font-weight: 800; color: #7f8fa6; letter-spacing: .5px; }
     .fee-amount { font-size: 25px; font-weight: 900; color: #c23616; text-align: center; }
-    .active-panel { background: #fff; border: 1px solid #8c96a0; border-radius: 4px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
-    .active-title { text-align: center; font-size: 14px; font-weight: 900; color: #1e272e; }
-    .active-list { display: flex; flex-direction: column; gap: 7px; max-height: 240px; overflow-y: auto; }
-    .active-empty { border: 1px dashed #a4b0be; background: #f8f9fa; padding: 12px 8px; text-align: center; color: #57606f; font-size: 13px; }
-    .active-card { border: 1px solid #dcdde1; border-left: 4px solid #218c3a; border-radius: 4px; padding: 8px; background: #fbfcfd; }
-    .active-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
-    .active-plate { font-weight: 900; font-size: 15px; color: #192a56; overflow-wrap: anywhere; }
-    .active-slot { white-space: nowrap; background: #dff9e5; color: #1e7e34; border-radius: 3px; padding: 3px 6px; font-size: 12px; font-weight: 800; }
-    .active-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-top: 4px; color: #57606f; }
-    .active-meta strong { color: #2f3640; text-align: right; overflow-wrap: anywhere; }
-    .active-fee { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #e5e5e5; margin-top: 6px; padding-top: 6px; font-size: 13px; }
-    .active-fee strong { color: #c23616; font-size: 16px; }
-    .active-total { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 2px solid #7f8fa6; padding-top: 8px; font-size: 12px; font-weight: 900; }
-    .active-total strong { color: #c23616; font-size: 17px; }
-    .billing-note { color: #636e72; font-size: 11px; line-height: 1.35; }
+    .slots-panel { background: #fff; border: 1px solid #8c96a0; border-radius: 4px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .slots-title { text-align: center; font-size: 14px; font-weight: 900; color: #1e272e; }
+    .slots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .slot-box { aspect-ratio: 1 / 1; border: 2px solid #1e7e34; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff; font-weight: 900; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; user-select: none; }
+    .slot-box.free { background: #218c3a; border-color: #196f2d; }
+    .slot-box.occupied { background: #c0392b; border-color: #962d22; }
+    .slot-name { font-size: 18px; letter-spacing: 0.5px; }
+    .slot-status { font-size: 12px; font-weight: 700; opacity: 0.95; }
+    .slots-legend { display: flex; justify-content: center; gap: 16px; font-size: 12px; font-weight: 700; color: #2f3640; padding-top: 2px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .legend-dot.free { background: #218c3a; }
+    .legend-dot.occupied { background: #c0392b; }
     .manual-card-note { background: #fff; border: 1px solid #8c96a0; border-radius: 4px; padding: 10px; color: #485460; font-size: 12px; line-height: 1.45; }
 
     .auto-panel { padding: 12px; flex: 1; min-height: 160px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
@@ -74,16 +72,16 @@
     <div class="main-grid">
       <div class="panel">
         <div class="panel-title">CAMERA VÀO</div>
-        <div class="cam-box"><img id="cam_vao" src="/video_feed/VAO" alt="Camera vào" /></div>
-        <div class="crop-box"><img id="crop_vao" src="/plate_crop/VAO" alt="Ký tự đã đọc cổng vào" /></div>
+        <div class="cam-box"><img src="/video_feed/VAO" alt="Camera vào" /></div>
+        <div class="crop-box"><img src="/plate_crop/VAO" alt="Vùng biển số vào" /></div>
         <div class="data-row"><div class="data-label">BIỂN SỐ:</div><div class="data-value" id="entry_plate">---</div></div>
         <div class="data-row"><div class="data-label">THẺ RFID:</div><div class="data-value rfid-value" id="entry_rfid">---</div></div>
       </div>
 
       <div class="panel">
         <div class="panel-title">CAMERA RA</div>
-        <div class="cam-box"><img id="cam_ra" src="/video_feed/RA" alt="Camera ra" /></div>
-        <div class="crop-box"><img id="crop_ra" src="/plate_crop/RA" alt="Ký tự đã đọc cổng ra" /></div>
+        <div class="cam-box"><img src="/video_feed/RA" alt="Camera ra" /></div>
+        <div class="crop-box"><img src="/plate_crop/RA" alt="Vùng biển số ra" /></div>
         <div class="data-row"><div class="data-label">BIỂN SỐ:</div><div class="data-value" id="exit_plate">---</div></div>
         <div class="data-row"><div class="data-label">THẺ RFID:</div><div class="data-value rfid-value" id="exit_rfid">---</div></div>
       </div>
@@ -104,16 +102,30 @@
             <div class="fee-amount" id="last_fee">0 VND</div>
           </div>
         </div>
-        <div class="active-panel">
-          <div class="active-title">XE ĐANG GỬI - PHÍ TẠM TÍNH</div>
-          <div class="active-list" id="active_vehicles">
-            <div class="active-empty">Chưa có xe đang gửi</div>
+        <div class="slots-panel">
+          <div class="slots-title">TRẠNG THÁI 4 VỊ TRÍ ĐỖ</div>
+          <div class="slots-grid" id="slots_grid">
+            <div class="slot-box free" id="slot_box_0">
+              <span class="slot-name" id="slot_name_0">P1</span>
+              <span class="slot-status" id="slot_status_0">Trống</span>
+            </div>
+            <div class="slot-box free" id="slot_box_1">
+              <span class="slot-name" id="slot_name_1">P2</span>
+              <span class="slot-status" id="slot_status_1">Trống</span>
+            </div>
+            <div class="slot-box free" id="slot_box_2">
+              <span class="slot-name" id="slot_name_2">P3</span>
+              <span class="slot-status" id="slot_status_2">Trống</span>
+            </div>
+            <div class="slot-box free" id="slot_box_3">
+              <span class="slot-name" id="slot_name_3">P4</span>
+              <span class="slot-status" id="slot_status_3">Trống</span>
+            </div>
           </div>
-          <div class="active-total">
-            <span>TỔNG PHÍ TẠM TÍNH</span>
-            <strong id="total_live_fee">0 VND</strong>
+          <div class="slots-legend">
+            <span class="legend-item"><span class="legend-dot free"></span>Trống</span>
+            <span class="legend-item"><span class="legend-dot occupied"></span>Có xe</span>
           </div>
-          <div class="billing-note" id="billing_note">Đơn giá: 10.000 VND/giờ. Tính từ lúc cảm biến xác nhận xe vào ô, làm tròn lên từng giờ.</div>
         </div>
         <div class="manual-card-note">Thẻ RFID do nhân viên phát thủ công tại cổng vào và thu lại thủ công tại cổng ra. Hệ thống chỉ đọc UID để đối chiếu với biển số và phiên gửi xe.</div>
         <div class="auto-panel">
@@ -149,38 +161,24 @@
       await refreshStatus();
     }
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, function (char) {
-        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
-      });
-    }
+    function renderSlots(slots, slotNames) {
+      const names = Array.isArray(slotNames) && slotNames.length >= 4
+        ? slotNames
+        : ['P1', 'P2', 'P3', 'P4'];
+      const states = Array.isArray(slots) ? slots : [false, false, false, false];
 
-    function renderActiveVehicles(vehicles) {
-      const container = document.getElementById('active_vehicles');
-      if (!Array.isArray(vehicles) || vehicles.length === 0) {
-        container.innerHTML = '<div class="active-empty">Chưa có xe đang gửi</div>';
-        return;
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById('slot_box_' + i);
+        const nameEl = document.getElementById('slot_name_' + i);
+        const statusEl = document.getElementById('slot_status_' + i);
+        if (!box) continue;
+
+        const isOccupied = Boolean(states[i]);
+        box.classList.toggle('occupied', isOccupied);
+        box.classList.toggle('free', !isOccupied);
+        if (nameEl) nameEl.textContent = names[i] || ('P' + (i + 1));
+        if (statusEl) statusEl.textContent = isOccupied ? 'Có xe' : 'Trống';
       }
-
-      container.innerHTML = vehicles.map(function (vehicle) {
-        const plate = vehicle.plate || 'Chưa có biển số';
-        const rfid = vehicle.rfid || '---';
-        const slot = vehicle.parked_ts ? (vehicle.slot || 'Chưa xác định') : 'Đang chờ vào ô';
-        const duration = vehicle.duration_text || 'Chưa vào ô đỗ';
-        const fee = vehicle.estimated_fee_text || 'Chưa tính';
-        const billingStatus = vehicle.billing_status || '';
-        return `
-          <div class="active-card">
-            <div class="active-card-top">
-              <span class="active-plate">${escapeHtml(plate)}</span>
-              <span class="active-slot">${escapeHtml(slot)}</span>
-            </div>
-            <div class="active-meta"><span>UID RFID</span><strong>${escapeHtml(rfid)}</strong></div>
-            <div class="active-meta"><span>Thời gian gửi</span><strong>${escapeHtml(duration)}</strong></div>
-            <div class="active-meta"><span>Trạng thái</span><strong>${escapeHtml(billingStatus)}</strong></div>
-            <div class="active-fee"><span>Phí tạm tính</span><strong>${escapeHtml(fee)}</strong></div>
-          </div>`;
-      }).join('');
     }
 
     async function refreshStatus() {
@@ -201,11 +199,7 @@
         document.getElementById('receipt_entry_time').textContent = data.receipt_entry_time || '---';
         document.getElementById('receipt_exit_time').textContent = data.receipt_exit_time || '---';
         document.getElementById('receipt_duration').textContent = data.receipt_duration || '---';
-        document.getElementById('total_live_fee').textContent = data.total_live_fee_text || '0 VND';
-        document.getElementById('billing_note').textContent =
-          'Đơn giá: ' + (data.fee_per_hour_text || '10.000 VND/giờ') +
-          '. Tính từ lúc cảm biến xác nhận xe vào ô, làm tròn lên từng giờ.';
-        renderActiveVehicles(data.active_vehicles || []);
+        renderSlots(data.slots, data.slot_names);
         document.getElementById('system_status').textContent = data.system_status || '';
 
         const receiptPanel = document.getElementById('receipt_panel');
@@ -236,16 +230,6 @@
         console.error('Lỗi cập nhật dashboard:', error);
       }
     }
-    ['cam_vao', 'crop_vao', 'cam_ra', 'crop_ra'].forEach(function (id) {
-      const img = document.getElementById(id);
-      if (!img) return;
-      const baseSrc = img.getAttribute('src');
-      img.onerror = function () {
-        setTimeout(function () {
-          img.src = baseSrc + '?t=' + Date.now();
-        }, 1200);
-      };
-    });
     refreshStatus();
     setInterval(refreshStatus, 1000);
   </script>
